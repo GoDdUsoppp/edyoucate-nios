@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- Google Consent Mode v2 (Default Denied; synced with stored preferences before GA4 config) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      functionality_storage: "granted",
+      security_storage: "granted",
+      wait_for_update: 500
+    });
+    (function () {
+      var prefs = { analytics: false, marketing: false };
+      try {
+        var raw = localStorage.getItem("edyoucate_consent_v1");
+        if (raw === "accepted") { prefs = { analytics: true, marketing: true }; }
+        else if (raw && raw.charAt(0) === "{") {
+          var parsed = JSON.parse(raw);
+          prefs = { analytics: Boolean(parsed.analytics), marketing: Boolean(parsed.marketing) };
+        }
+      } catch (e) {}
+      window.__edyoucateConsent = prefs;
+      if (prefs.analytics || prefs.marketing) {
+        gtag("consent", "update", {
+          ad_storage: prefs.marketing ? "granted" : "denied",
+          ad_user_data: prefs.marketing ? "granted" : "denied",
+          ad_personalization: prefs.marketing ? "granted" : "denied",
+          analytics_storage: prefs.analytics ? "granted" : "denied"
+        });
+      }
+      window.__loadEdyoucateTrackers = function (p) {
+        var consent = p || window.__edyoucateConsent || { analytics: false, marketing: false };
+        if (consent.analytics && !window.__edyoucateClarityLoaded) {
+          window.__edyoucateClarityLoaded = true;
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, "clarity", "script", "zm8vbo36ol");
+          window.clarity("consent", true);
+        }
+        if (consent.marketing && !window.__edyoucateMetaLoaded) {
+          window.__edyoucateMetaLoaded = true;
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+            t = b.createElement(e); t.async = !0; t.src = v;
+            s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+          })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+          fbq("consent", "grant");
+          fbq("init", "402878592104160");
+          if (!window.__edyoucateFbPageViewSent) { fbq("track", "PageView"); window.__edyoucateFbPageViewSent = true; }
+        }
+      };
+      gtag("js", new Date());
+      gtag("config", "G-KL6Z62VFJ0", {
+        cookie_domain: "auto",
+        linker: { domains: ["edyoucate.in", "www.edyoucate.in", "blog.edyoucate.in", "online.edyoucate.in"] }
+      });
+      if (prefs.analytics || prefs.marketing) { window.__loadEdyoucateTrackers(prefs); }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL6Z62VFJ0"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="p:domain_verify" content="6c6782e7fbdb5f08c0ad94fdfcca0f1f" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | edYOUcate</title>
+  <meta name="description" content="Read the Privacy Policy for edYOUcate (edyoucate.in), covering WhatsApp enquiry data handling, cookie preferences, analytics and contact details." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.edyoucate.in/privacy-policy/" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="edYOUcate" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://www.edyoucate.in/privacy-policy/" />
+  <meta property="og:title" content="Privacy Policy | edYOUcate" />
+  <meta property="og:description" content="Read the Privacy Policy for edYOUcate (edyoucate.in), covering WhatsApp enquiry data handling, cookie preferences, analytics and contact details." />
+  <meta property="og:image" content="https://www.edyoucate.in/og/nios-admission-in-surat.jpg" />
+  <meta property="og:image:secure_url" content="https://www.edyoucate.in/og/nios-admission-in-surat.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="edYOUcate NIOS Class 10 and 12 Admission and Examination Guidance" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy | edYOUcate" />
+  <meta name="twitter:description" content="Read the Privacy Policy for edYOUcate (edyoucate.in), covering WhatsApp enquiry data handling, cookie preferences, analytics and contact details." />
+  <meta name="twitter:image" content="https://www.edyoucate.in/og/nios-admission-in-surat.jpg" />
+  <meta name="twitter:image:alt" content="edYOUcate NIOS Class 10 and 12 Admission and Examination Guidance" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="stylesheet" href="/assets/css/tailwind.css?v=3" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap"
+    media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.edyoucate.in/privacy-policy/#webpage",
+        "url": "https://www.edyoucate.in/privacy-policy/",
+        "name": "Privacy Policy | edYOUcate",
+        "isPartOf": {
+          "@id": "https://www.edyoucate.in/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.edyoucate.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://www.edyoucate.in/privacy-policy/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav id="navbar" aria-label="Primary Navigation"
+    class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out transform-gpu bg-white/90 backdrop-blur-2xl border-b border-slate-200/70 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 h-20 flex items-center justify-between relative">
+      <a href="/" class="block w-28 md:w-32 shrink-0" aria-label="edYOUcate Home">
+        <img src="/assets/images/logo.webp" alt="edYOUcate Independent Education Consultancy Logo"
+          width="320" height="226" fetchpriority="high" class="w-full h-auto" />
+      </a>
+
+      <div id="navLinks" class="hidden lg:flex items-center gap-6 flex-1 justify-center whitespace-nowrap text-sm xl:text-base">
+        <a href="/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">Home</a>
+        <a href="/nios-class-10-admission/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">Class 10</a>
+        <a href="/nios-class-12-admission/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">Class 12</a>
+        <a href="/nios-on-demand-exam/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">ODE &amp; TOC</a>
+        <a href="/nios-student-support/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">TMA &amp; Support</a>
+        <a href="/contact/surat/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">Surat</a>
+        <a href="/contact/kamrej/" class="font-semibold text-slate-700 hover:text-brand-red transition-colors">Kamrej</a>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="/#admission-form"
+          class="hidden lg:inline-flex bg-brand-red hover:bg-brand-redHover text-white px-5 py-2.5 rounded-full font-heading font-bold text-sm transition-all duration-300 shadow-lg hover:-translate-y-0.5">
+          Check Your Eligibility
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle mobile navigation menu" aria-controls="mobileMenu" aria-expanded="false"
+          class="lg:hidden w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 transition-all duration-300 flex items-center justify-center text-2xl text-brand-blue">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobileMenu"
+        class="hidden lg:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl shadow-2xl border-t border-slate-200 px-4 py-4">
+        <a href="/" class="mobile-link block py-2.5 font-semibold text-slate-700 hover:text-brand-red">Home</a>
+        <a href="/nios-class-10-admission/" class="mobile-link block py-2.5 font-semibold text-slate-700 hover:text-brand-red">Class 10 Admission</a>
+        <a href="/nios-class-12-admission/" class="mobile-link block py-2.5 font-semibold text-slate-700 hover:text-brand-red">Class 12 Admission</a>
+        <a href="/nios-on-demand-exam/" class="mobile-link block py-2.5 font-semibold text-slate-700 hover:text-brand-red">On-Demand Exam &amp; TOC</a>
+        <a href="/nios-student-support/" class="mobile-link block py-2.5 font-semibold text-slate-700 hover:text-brand-red">TMA &amp; Student Support</a>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 mt-2">
+          <a href="/contact/surat/" class="mobile-link py-2 text-center rounded-xl bg-slate-100 font-semibold text-slate-700 text-sm">Surat Branch</a>
+          <a href="/contact/kamrej/" class="mobile-link py-2 text-center rounded-xl bg-slate-100 font-semibold text-slate-700 text-sm">Kamrej Branch</a>
+        </div>
+        <a href="/#admission-form"
+          class="mobile-link mt-3 block text-center bg-brand-red hover:bg-brand-redHover text-white px-5 py-3 rounded-full font-heading font-bold text-sm transition-all duration-300">
+          Check Your Eligibility
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="bg-brand-blue text-white pt-32 pb-16 px-6">
+      <div class="max-w-4xl mx-auto">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-300 mb-4">
+          <a href="/" class="hover:text-white underline">Home</a>
+          <span class="mx-2">/</span>
+          <span class="text-brand-gold font-semibold">Privacy Policy</span>
+        </nav>
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold mb-4">
+          <i class="fa-solid fa-shield-halved text-brand-gold" aria-hidden="true"></i>
+          Last Updated: 30 December 2026
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">Privacy Policy</h1>
+        <p class="text-slate-200 text-base md:text-lg leading-relaxed">
+          This Privacy Policy explains how <strong>edYOUcate</strong> (<a href="https://www.edyoucate.in/" class="underline hover:text-white">www.edyoucate.in</a>) handles visitor information, WhatsApp enquiry forwarding, and cookie/tracking preferences.
+        </p>
+      </div>
+    </header>
+
+    <section class="py-14 px-6">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <article class="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 shadow-sm">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-3">1. Who We Are</h2>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            edYOUcate is an independent educational consultancy based in Surat and Kamrej, Gujarat, India, offering academic counselling and admission guidance for National Institute of Open Schooling (NIOS) Class 10 and Class 12 learners. We are an independent consultancy and are not the official NIOS board or an official NIOS Accredited Institution.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 shadow-sm">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-3">2. Information You Share Through the Enquiry Form</h2>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-3">
+            When you fill out the admission enquiry form on our website, we ask for:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm md:text-base leading-relaxed mb-4">
+            <li>Full name</li>
+            <li>10-digit mobile number</li>
+            <li>Intended class or examination track (Class 10, Class 12, or On-Demand Exam / TOC)</li>
+            <li>Previous education board and preferred counselling branch (Surat or Kamrej)</li>
+          </ul>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            <strong>How it is used:</strong> With your explicit permission via the consent checkbox, your browser formats these details into a pre-filled WhatsApp message (<code>wa.me/918866230077</code> for Surat or <code>wa.me/918866230088</code> for Kamrej) so you can send the enquiry directly from your WhatsApp account. This website does not store form inputs in a custom website database, and we do not place personal names or phone numbers into analytics events. We never sell or rent your personal information.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 shadow-sm">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-3">3. Direct Phone, Email &amp; WhatsApp Communication</h2>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            If you choose to message us on WhatsApp, call our Surat (<a href="tel:+918866230077" class="underline text-brand-blue font-semibold">+91 88662 30077</a>) or Kamrej (<a href="tel:+918866230088" class="underline text-brand-blue font-semibold">+91 88662 30088</a>) office, or email <a href="mailto:info@edyoucate.in" class="underline text-brand-red font-semibold">info@edyoucate.in</a>, the details you share are used solely to check academic eligibility, explain official NIOS rules, and coordinate requested guidance during business hours (Monday to Saturday, 10:30 AM to 6:00 PM).
+          </p>
+        </article>
+
+        <article class="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 shadow-sm">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-3">4. Cookies, Analytics &amp; Marketing Consent</h2>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-3">
+            We respect your privacy choices using Consent Mode controls before loading optional non-essential trackers:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm md:text-base leading-relaxed mb-4">
+            <li><strong>Essential Storage:</strong> Browser <code>localStorage</code> stores your consent choice (<code>edyoucate_consent_v1</code>) so we remember whether you selected Essential Only or allowed optional categories.</li>
+            <li><strong>Analytics (only with Analytics consent):</strong> Google Analytics 4 and Microsoft Clarity help us understand page performance and usability. Input fields carrying personal information are masked.</li>
+            <li><strong>Marketing (only with Marketing consent):</strong> Meta Pixel helps measure advertising effectiveness only when you explicitly grant marketing consent.</li>
+          </ul>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-4">
+            If you select <strong>Essential Only</strong> or withdraw consent later, optional Clarity and Meta Pixel scripts are disabled, Google Consent Mode stays denied for analytics and ad storage, and non-essential first-party cookies are cleared.
+          </p>
+          <button type="button" data-open-consent
+            class="px-5 py-2.5 rounded-full bg-brand-blue hover:bg-slate-800 text-white text-xs md:text-sm font-bold cursor-pointer">
+            Manage Cookie Preferences
+          </button>
+        </article>
+
+        <article class="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 shadow-sm">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-3">5. External Links &amp; Other edYOUcate Websites</h2>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            Our website links to external platforms such as WhatsApp (<code>wa.me</code>), Google Maps, official NIOS portals (<code>nios.ac.in</code>, <code>sdmis.nios.ac.in</code>), as well as our sister portals <a href="https://online.edyoucate.in/" class="underline text-brand-red">online.edyoucate.in</a> and <a href="https://blog.edyoucate.in/" class="underline text-brand-red">blog.edyoucate.in</a>. We encourage reviewing the privacy practices of external services (including WhatsApp/Meta) before submitting information there.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 shadow-sm">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-3">6. Contact &amp; Data Deletion Requests</h2>
+          <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-3">
+            You may request access to, correction of, or deletion of personal details you previously shared via phone, email, or WhatsApp by contacting:
+          </p>
+          <div class="text-sm md:text-base text-slate-700 space-y-1.5">
+            <p><strong>Email:</strong> <a href="mailto:info@edyoucate.in" class="underline text-brand-red">info@edyoucate.in</a></p>
+            <p><strong>Surat Office:</strong> C-1 Purnima Society, Near Kotak House, Ghod Dod Road, Surat, Gujarat 395007 &bull; <a href="tel:+918866230077" class="underline text-brand-blue">+91 88662 30077</a></p>
+            <p><strong>Kamrej Office:</strong> 441, 4th Floor, Kashi Plaza, Kamrej Char Rasta, Kamrej, Gujarat 394180 &bull; <a href="tel:+918866230088" class="underline text-brand-blue">+91 88662 30088</a></p>
+          </div>
+          <p class="text-xs text-slate-500 mt-4">
+            Note: We may update this Privacy Policy periodically as services or legal requirements evolve. Any updates will be published on this page with a revised date.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact-us" class="bg-brand-blue text-white border-t border-white/10 pt-14 md:pt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 relative z-10">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 md:px-6 md:py-3.5 flex items-start sm:items-center gap-3.5 backdrop-blur-sm mb-10">
+        <div class="w-8 h-8 rounded-lg bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold shrink-0 mt-0.5 sm:mt-0">
+          <i class="fa-solid fa-circle-info text-sm" aria-hidden="true"></i>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+          <strong class="text-white font-semibold">Disclaimer:</strong> edYOUcate is an independent educational consultancy and is not the official website or Study Centre of NIOS. For authoritative notifications and rules, visit
+          <a href="https://www.nios.ac.in/" target="_blank" rel="noopener noreferrer" class="underline text-brand-gold hover:text-white">nios.ac.in</a>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div class="lg:col-span-3 flex flex-col items-start gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-brand-red flex items-center justify-center text-white shrink-0">
+              <i class="fa-solid fa-graduation-cap text-xl" aria-hidden="true"></i>
+            </div>
+            <span class="text-3xl font-extrabold font-heading text-white tracking-wide">edYOUcate</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Independent educational consultancy offering NIOS Class 10 &amp; 12 admission guidance in Surat and Kamrej.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-bold text-lg mb-4">NIOS Services</h4>
+          <ul class="space-y-2.5 text-slate-400 text-sm">
+            <li><a href="/" class="hover:text-white">Home Overview</a></li>
+            <li><a href="/nios-class-10-admission/" class="hover:text-white">Class 10 Admission</a></li>
+            <li><a href="/nios-class-12-admission/" class="hover:text-white">Class 12 Admission</a></li>
+            <li><a href="/nios-on-demand-exam/" class="hover:text-white">On-Demand Exam &amp; TOC</a></li>
+            <li><a href="/nios-student-support/" class="hover:text-white">TMA &amp; Practical Support</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h4 class="text-white font-bold text-lg mb-4">Our Offices (Mon&ndash;Sat: 10:30 AM &ndash; 6:00 PM)</h4>
+          <div class="space-y-4 text-sm text-slate-300">
+            <div>
+              <a href="/contact/surat/" class="font-bold text-white hover:text-brand-gold">edYOUcate Surat:</a>
+              C-1 Purnima Society, Near Kotak House, Ghod Dod Road, Surat, Gujarat 395007 &bull;
+              <a href="tel:+918866230077" class="text-brand-green hover:underline">+91 88662 30077</a>
+            </div>
+            <div>
+              <a href="/contact/kamrej/" class="font-bold text-white hover:text-brand-gold">edYOUcate Kamrej:</a>
+              441, 4th Floor, Kashi Plaza, Kamrej Char Rasta, Kamrej, Gujarat 394180 &bull;
+              <a href="tel:+918866230088" class="text-brand-green hover:underline">+91 88662 30088</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-2.5 text-sm">
+          <h4 class="text-white font-bold text-lg mb-1">Policies &amp; Preferences</h4>
+          <a href="/privacy-policy/" class="text-slate-300 hover:text-white underline">Privacy Policy</a>
+          <button type="button" data-open-consent class="text-left text-brand-gold hover:text-white underline cursor-pointer">
+            Cookie Preferences
+          </button>
+          <a href="mailto:info@edyoucate.in" class="text-slate-300 hover:text-white">info@edyoucate.in</a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Our Websites</h4>
+        <div class="our-websites-list">
+          <a href="https://www.edyoucate.in/" class="our-website-link">
+            <span>NIOS Open Schooling</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75" aria-hidden="true"></i>
+          </a>
+          <a href="https://online.edyoucate.in/" class="our-website-link">
+            <span>Online &amp; Distance Education</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75" aria-hidden="true"></i>
+          </a>
+          <a href="https://blog.edyoucate.in/" class="our-website-link">
+            <span>Education &amp; Career Guidance Blog</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 edYOUcate. All rights reserved.</p>
+        <p>Official NIOS Website: <a href="https://www.nios.ac.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">nios.ac.in</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookieConsentBanner" role="dialog" aria-label="Cookie and Analytics Consent"
+    class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 bg-slate-900 text-white rounded-2xl p-5 shadow-2xl border border-white/15">
+    <h4 class="font-bold text-sm mb-1.5">Privacy &amp; Tracking Preferences</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+      Essential functionality is always active. Choose whether to enable optional tracking, or modify individual preferences anytime. Read our <a href="/privacy-policy/" class="underline text-slate-200 hover:text-white">Privacy Policy</a>.
+    </p>
+    <div id="consentOptionsPanel" class="hidden space-y-2.5 mb-4 bg-white/5 rounded-xl p-3.5 border border-white/10 text-xs">
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <span><strong>Analytics</strong> (Google Analytics &amp; Clarity)</span>
+        <input id="consentAnalyticsToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red shrink-0" />
+      </label>
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <span><strong>Marketing</strong> (Meta Pixel &amp; Ad Attribution)</span>
+        <input id="consentMarketingToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red shrink-0" />
+      </label>
+      <div class="pt-2 border-t border-white/10 flex justify-end">
+        <button id="consentSaveBtn" type="button" class="px-4 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Save Preferences</button>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button id="consentAcceptBtn" type="button" class="px-4 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Accept All</button>
+      <button id="consentEssentialBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">Essential Only</button>
+      <button id="consentModifyBtn" type="button" aria-expanded="false" aria-controls="consentOptionsPanel" class="px-4 py-2 rounded-full border border-white/25 hover:bg-white/10 text-slate-200 text-xs font-semibold cursor-pointer">Modify Preferences</button>
+    </div>
+  </div>
+
+  <script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>

@@ -99,7 +99,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="stylesheet" href="/assets/css/tailwind.css" />
+  <link rel="stylesheet" href="/assets/css/tailwind.css?v=3" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap"
     media="print" onload="this.media='all'" />
@@ -265,7 +265,7 @@
               <p class="text-slate-600 text-sm">Get guidance on eligibility, subjects and documentation from our Surat or Kamrej team.</p>
             </div>
 
-            <form id="leadForm" action="/api/lead" method="post" class="p-6 md:p-8" novalidate>
+            <form id="leadForm" action="#" method="post" class="p-6 md:p-8" novalidate>
               <input type="hidden" id="serviceInput" name="service" value="NIOS On-Demand Exam and TOC" />
               <input type="hidden" name="pagePath" value="/nios-on-demand-exam/" />
               <div class="hidden" aria-hidden="true">
@@ -279,15 +279,15 @@
               <div id="formSuccessBox" role="status" aria-live="polite"
                 class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-3">
                 <p class="font-bold flex items-center gap-2 text-base">
-                  <i class="fa-solid fa-circle-check text-brand-green" aria-hidden="true"></i> Enquiry Confirmed!
+                  <i class="fa-brands fa-whatsapp text-brand-green text-lg" aria-hidden="true"></i> WhatsApp Message Ready!
                 </p>
-                <p class="text-slate-700">Thank you. Our counsellor will reach out during working hours (Mon&ndash;Sat, 10:30 AM &ndash; 6:00 PM).</p>
+                <p class="text-slate-700">Your enquiry details have been prepared. If WhatsApp did not open automatically, click below to continue:</p>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <a href="https://wa.me/918866230077?text=Hello%20edYOUcate%2C%20I%20just%20submitted%20an%20NIOS%20counselling%20enquiry." target="_blank" rel="noopener noreferrer" data-location="form_success"
+                  <a id="waDirectLink" href="https://wa.me/918866230077" target="_blank" rel="noopener noreferrer" data-location="form_success"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-green text-white font-bold text-xs">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Message on WhatsApp
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Open WhatsApp Chat
                   </a>
-                  <a href="tel:+918866230077" data-location="form_success"
+                  <a id="callDirectLink" href="tel:+918866230077" data-location="form_success"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-blue text-white font-bold text-xs">
                     <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Surat Office
                   </a>
@@ -352,14 +352,15 @@
                 <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer leading-relaxed">
                   <input type="checkbox" id="consentCheckbox" name="consent" aria-describedby="consentCheckboxError"
                     class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-red focus:ring-brand-red shrink-0" required />
-                  <span>I consent to edYOUcate collecting my name, mobile number and academic preferences solely to contact me via phone or WhatsApp regarding NIOS admission guidance. We do not sell your personal details.</span>
+                  <span>I agree to forward my name, mobile number and academic preferences into WhatsApp chat with edYOUcate for NIOS admission guidance in accordance with the <a href="/privacy-policy/" class="underline text-brand-blue hover:text-brand-red font-semibold">Privacy Policy</a>. We do not sell your personal details.</span>
                 </label>
                 <p id="consentCheckboxError" class="hidden text-xs text-brand-red font-medium mt-1" role="alert"></p>
               </div>
 
               <button id="leadSubmitBtn" type="submit"
-                class="w-full bg-brand-red hover:bg-brand-redHover text-white font-bold font-heading text-sm md:text-base py-3.5 rounded-xl shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer">
-                Request Counselling Callback
+                class="w-full bg-brand-blue hover:bg-slate-800 text-white font-bold font-heading text-sm md:text-base py-3.5 rounded-xl shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                Send Enquiry Details on WhatsApp
               </button>
 
               <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
@@ -426,7 +427,8 @@
         </div>
 
         <div class="lg:col-span-2 flex flex-col gap-2.5 text-sm">
-          <h4 class="text-white font-bold text-lg mb-1">Preferences</h4>
+          <h4 class="text-white font-bold text-lg mb-1">Policies &amp; Preferences</h4>
+          <a href="/privacy-policy/" class="text-slate-300 hover:text-white underline">Privacy Policy</a>
           <button type="button" data-open-consent class="text-left text-brand-gold hover:text-white underline cursor-pointer">
             Cookie Preferences
           </button>
@@ -436,10 +438,19 @@
 
       <div class="mt-10 pt-6 border-t border-white/10">
         <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Our Websites</h4>
-        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-          <a href="https://www.edyoucate.in/" class="hover:text-white">NIOS Open Schooling</a>
-          <a href="https://online.edyoucate.in/" class="hover:text-white">Online &amp; Distance Education</a>
-          <a href="https://blog.edyoucate.in/" class="hover:text-white">Education &amp; Career Guidance Blog</a>
+        <div class="our-websites-list">
+          <a href="https://www.edyoucate.in/" class="our-website-link">
+            <span>NIOS Open Schooling</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75" aria-hidden="true"></i>
+          </a>
+          <a href="https://online.edyoucate.in/" class="our-website-link">
+            <span>Online &amp; Distance Education</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75" aria-hidden="true"></i>
+          </a>
+          <a href="https://blog.edyoucate.in/" class="our-website-link">
+            <span>Education &amp; Career Guidance Blog</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 
@@ -451,28 +462,31 @@
   </footer>
 
   <div id="cookieConsentBanner" role="dialog" aria-label="Cookie and Analytics Consent"
-    class="hidden fixed bottom-4 left-4 right-4 md:right-auto md:max-w-md z-50 bg-slate-900 text-white rounded-2xl p-5 shadow-2xl border border-white/15">
+    class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 bg-slate-900 text-white rounded-2xl p-5 shadow-2xl border border-white/15">
     <h4 class="font-bold text-sm mb-1.5">Privacy &amp; Tracking Preferences</h4>
-    <p class="text-xs text-slate-300 leading-relaxed mb-3">
-      Essential functionality is always active. Choose whether to enable optional Analytics or Marketing trackers. You can update or withdraw consent anytime via Cookie Preferences.
+    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+      Essential functionality is always active. Choose whether to enable optional tracking, or modify individual preferences anytime. Read our <a href="/privacy-policy/" class="underline text-slate-200 hover:text-white">Privacy Policy</a>.
     </p>
-    <div class="space-y-2 mb-4 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
+    <div id="consentOptionsPanel" class="hidden space-y-2.5 mb-4 bg-white/5 rounded-xl p-3.5 border border-white/10 text-xs">
       <label class="flex items-center justify-between gap-3 cursor-pointer">
         <span><strong>Analytics</strong> (Google Analytics &amp; Clarity)</span>
-        <input id="consentAnalyticsToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red" />
+        <input id="consentAnalyticsToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red shrink-0" />
       </label>
       <label class="flex items-center justify-between gap-3 cursor-pointer">
         <span><strong>Marketing</strong> (Meta Pixel &amp; Ad Attribution)</span>
-        <input id="consentMarketingToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red" />
+        <input id="consentMarketingToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red shrink-0" />
       </label>
+      <div class="pt-2 border-t border-white/10 flex justify-end">
+        <button id="consentSaveBtn" type="button" class="px-4 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Save Preferences</button>
+      </div>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <button id="consentAcceptBtn" type="button" class="px-3.5 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Accept All</button>
-      <button id="consentSaveBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold cursor-pointer">Save Preferences</button>
-      <button id="consentEssentialBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">Essential Only</button>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button id="consentAcceptBtn" type="button" class="px-4 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Accept All</button>
+      <button id="consentEssentialBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">Essential Only</button>
+      <button id="consentModifyBtn" type="button" aria-expanded="false" aria-controls="consentOptionsPanel" class="px-4 py-2 rounded-full border border-white/25 hover:bg-white/10 text-slate-200 text-xs font-semibold cursor-pointer">Modify Preferences</button>
     </div>
   </div>
 
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js?v=3" defer></script>
 </body>
 </html>

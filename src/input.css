@@ -7,6 +7,7 @@
 @source "../nios-student-support/index.html";
 @source "../contact/surat/index.html";
 @source "../contact/kamrej/index.html";
+@source "../privacy-policy/index.html";
 @source "../assets/js/site.js";
 
 @theme {
@@ -89,6 +90,33 @@
   background-image:
     radial-gradient(circle at 18% 28%, rgba(211, 47, 47, 0.16), transparent 52%),
     radial-gradient(circle at 82% 72%, rgba(245, 158, 11, 0.08), transparent 48%);
+}
+
+/* Cross-Subdomain Footer Links */
+.our-websites-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+.our-website-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.our-website-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
 }
 
 /* Marquee */

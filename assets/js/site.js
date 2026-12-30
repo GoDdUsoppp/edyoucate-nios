@@ -7,7 +7,6 @@
   "use strict";
 
   const CONSENT_KEY = "edyoucate_consent_v1";
-  const SUBMIT_LOCK_KEY = "edyoucate_last_submit_v1";
 
   // --- 1. Consent Mode v2 & Granular Analytics / Marketing Preferences ---
   function getStoredConsent() {
@@ -82,6 +81,8 @@
     const stored = getStoredConsent();
 
     const banner = document.getElementById("cookieConsentBanner");
+    const optionsPanel = document.getElementById("consentOptionsPanel");
+    const modifyBtn = document.getElementById("consentModifyBtn");
     const acceptBtn = document.getElementById("consentAcceptBtn");
     const saveBtn = document.getElementById("consentSaveBtn");
     const essentialBtn = document.getElementById("consentEssentialBtn");
@@ -94,21 +95,40 @@
       if (marketingToggle) marketingToggle.checked = Boolean(current.marketing);
     }
 
-    function showBanner() {
+    function setOptionsOpen(isOpen) {
+      if (optionsPanel) {
+        optionsPanel.classList.toggle("hidden", !isOpen);
+      }
+      if (modifyBtn) {
+        modifyBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
+      }
+    }
+
+    function showBanner(expandOptions = false) {
       syncCheckboxes();
+      setOptionsOpen(expandOptions);
       if (banner) {
         banner.classList.remove("hidden");
       }
     }
 
     function hideBanner() {
+      setOptionsOpen(false);
       if (banner) {
         banner.classList.add("hidden");
       }
     }
 
     if (!stored) {
-      showBanner();
+      showBanner(false);
+    }
+
+    if (modifyBtn && optionsPanel) {
+      modifyBtn.addEventListener("click", () => {
+        const willOpen = optionsPanel.classList.contains("hidden");
+        if (willOpen) syncCheckboxes();
+        setOptionsOpen(willOpen);
+      });
     }
 
     if (acceptBtn) {
@@ -136,7 +156,7 @@
     }
 
     document.querySelectorAll("[data-open-consent]").forEach((btn) => {
-      btn.addEventListener("click", showBanner);
+      btn.addEventListener("click", () => showBanner(true));
     });
   }
 
@@ -486,7 +506,7 @@
     });
   }
 
-  // --- 8. Accessible Enquiry Form & Verified CRM Submission ---
+  // --- 8. Accessible Enquiry Form -> WhatsApp Forwarding ---
   function initLeadForm() {
     const form = document.getElementById("leadForm");
     if (!form) return;
@@ -499,12 +519,12 @@
     const serviceInputEl = document.getElementById("serviceInput");
     const consentEl = document.getElementById("consentCheckbox");
     const honeypotEl = document.getElementById("websiteUrl");
-    const submitBtn = document.getElementById("leadSubmitBtn");
     const formErrorAlert = document.getElementById("formErrorAlert");
     const formSuccessBox = document.getElementById("formSuccessBox");
+    const waDirectLink = document.getElementById("waDirectLink");
+    const callDirectLink = document.getElementById("callDirectLink");
 
     let formStarted = false;
-    let isSubmitting = false;
 
     function markStarted() {
       if (!formStarted) {
@@ -561,12 +581,14 @@
       }
     }
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (isSubmitting) return;
 
       clearAllErrors();
       if (formSuccessBox) formSuccessBox.classList.add("hidden");
+
+      const honeypotVal = honeypotEl?.value || "";
+      if (honeypotVal.trim().length > 0) return;
 
       const name = (fullNameEl?.value || "").replace(/\s+/g, " ").trim();
       const mobile = (mobileNumEl?.value || "").replace(/\D/g, "").trim();
@@ -575,7 +597,6 @@
       const branch = branchSelectEl?.value || "Surat (Ghod Dod Road)";
       const service = serviceInputEl?.value || "NIOS Admission Guidance";
       const consent = Boolean(consentEl?.checked);
-      const websiteUrl = honeypotEl?.value || "";
 
       let firstInvalid = null;
 
@@ -596,7 +617,7 @@
         firstInvalid = firstInvalid || boardSelectEl;
       }
       if (!consent) {
-        setFieldError(consentEl, "Please confirm consent so our counsellor can contact you.");
+        setFieldError(consentEl, "Please confirm consent before opening WhatsApp chat.");
         firstInvalid = firstInvalid || consentEl;
       }
 
@@ -606,114 +627,55 @@
           field: firstInvalid.id,
           page_path: window.location.pathname
         });
-        showBannerError("Please check the highlighted fields before submitting.");
+        showBannerError("Please check the highlighted fields before continuing to WhatsApp.");
         firstInvalid.focus();
         return;
       }
 
-      // Client-side duplicate check (90 seconds)
-      const now = Date.now();
-      const fingerprint = `${intendedClass}|${previousBoard}|${branch}`;
-      try {
-        const lastLock = JSON.parse(sessionStorage.getItem(SUBMIT_LOCK_KEY) || "null");
-        if (lastLock && lastLock.fp === fingerprint && now - lastLock.ts < 90000) {
-          showBannerError("Your enquiry was already submitted moments ago. If urgent, please call or WhatsApp our branch directly.");
-          return;
-        }
-      } catch {}
+      const isKamrej = branch.toLowerCase().includes("kamrej");
+      const waNumber = isKamrej ? "918866230088" : "918866230077";
+      const callHref = isKamrej ? "tel:+918866230088" : "tel:+918866230077";
+      const branchShort = isKamrej ? "Kamrej" : "Surat";
 
-      isSubmitting = true;
-      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.setAttribute("aria-busy", "true");
-        submitBtn.textContent = "Submitting Enquiry...";
+      const messageLines = [
+        `Hello edYOUcate (${branchShort}),`,
+        `I would like guidance for ${service}.`,
+        "",
+        `Name: ${name}`,
+        `Mobile: ${mobile}`,
+        `Intended Class: ${intendedClass}`,
+        `Previous Board: ${previousBoard}`,
+        `Preferred Branch: ${branch}`
+      ];
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+
+      if (waDirectLink) {
+        waDirectLink.href = waUrl;
+      }
+      if (callDirectLink) {
+        callDirectLink.href = callHref;
+        callDirectLink.innerHTML = `<i class="fa-solid fa-phone" aria-hidden="true"></i> Call ${branchShort} Office`;
+      }
+      if (formSuccessBox) {
+        formSuccessBox.classList.remove("hidden");
       }
 
-      try {
-        const res = await fetch("/api/lead", {
-          method: "POST",
-          headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            name,
-            mobile,
-            intendedClass,
-            previousBoard,
-            branch,
-            service,
-            pagePath: window.location.pathname,
-            consent,
-            websiteUrl
-          })
+      // Track non-PII WhatsApp enquiry intent cleanly
+      trackEvent("whatsapp_click", {
+        branch: branchShort,
+        link_location: "enquiry_form",
+        service_name: service
+      });
+
+      const currentConsent = getStoredConsent() || { marketing: false };
+      if (currentConsent.marketing && typeof window.fbq === "function") {
+        window.fbq("track", "Contact", {
+          content_name: service,
+          content_category: branchShort
         });
-
-        let data = {};
-        try {
-          data = await res.json();
-        } catch {}
-
-        if (!res.ok || data.accepted !== true) {
-          if (data.field) {
-            const targetEl = document.getElementById(data.field);
-            if (targetEl) setFieldError(targetEl, data.error || "Invalid input.");
-          }
-          trackEvent("form_error", {
-            error_type: "crm_rejected",
-            status_code: res.status,
-            page_path: window.location.pathname
-          });
-          showBannerError(data.error || "We could not confirm your enquiry right now. Please call or WhatsApp us directly.");
-          return;
-        }
-
-        // CRM confirmed acceptance! Save dedupe lock, show confirmation, and fire conversion events
-        try {
-          sessionStorage.setItem(SUBMIT_LOCK_KEY, JSON.stringify({ fp: fingerprint, ts: Date.now() }));
-        } catch {}
-
-        if (formSuccessBox) {
-          formSuccessBox.classList.remove("hidden");
-        }
-        form.reset();
-
-        // Fire conversion events strictly once per confirmed acceptance, with ZERO PII
-        if (!form.dataset.conversionRecorded) {
-          form.dataset.conversionRecorded = "1";
-          trackEvent("generate_lead", {
-            service_name: service,
-            branch,
-            intended_class: intendedClass,
-            previous_board: previousBoard
-          });
-
-          const currentConsent = getStoredConsent() || { marketing: false };
-          if (currentConsent.marketing && typeof window.fbq === "function") {
-            window.fbq("track", "Lead", {
-              content_name: service,
-              content_category: branch
-            });
-          }
-          setTimeout(() => {
-            delete form.dataset.conversionRecorded;
-          }, 5000);
-        }
-      } catch (err) {
-        trackEvent("form_error", {
-          error_type: "network_error",
-          page_path: window.location.pathname
-        });
-        showBannerError("Network error while submitting your enquiry. Please retry or reach us via phone/WhatsApp below.");
-      } finally {
-        isSubmitting = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.removeAttribute("aria-busy");
-          submitBtn.innerHTML = originalBtnHtml;
-        }
       }
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     });
   }
 
