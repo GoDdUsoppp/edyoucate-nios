@@ -233,6 +233,15 @@
       track.appendChild(clone);
       track.style.gap = "25px";
     }
+
+    const reviewsTrack = document.getElementById("reviewsTrack");
+    const reviewsGroup = document.getElementById("reviewsContainer");
+    if (reviewsTrack && reviewsGroup && reviewsTrack.children.length === 1) {
+      const reviewsClone = reviewsGroup.cloneNode(true);
+      reviewsClone.removeAttribute("id");
+      reviewsClone.setAttribute("aria-hidden", "true");
+      reviewsTrack.appendChild(reviewsClone);
+    }
   }
 
   // --- 5. YouTube Click-to-Play Facade ---
