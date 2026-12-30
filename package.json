@@ -1,0 +1,15 @@
+{
+  "name": "edyoucate-nios-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "edYOUcate NIOS admission and career counselling website",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^4.0.0"
+  }
+}
