@@ -9,54 +9,93 @@
   const CONSENT_KEY = "edyoucate_consent_v1";
   const SUBMIT_LOCK_KEY = "edyoucate_last_submit_v1";
 
-  // --- 1. Consent Mode v2 & Analytics ---
+  // --- 1. Consent Mode v2 & Granular Analytics / Marketing Preferences ---
   function getStoredConsent() {
     try {
-      return localStorage.getItem(CONSENT_KEY);
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      if (raw === "accepted") return { analytics: true, marketing: true };
+      if (raw === "rejected") return { analytics: false, marketing: false };
+      const parsed = JSON.parse(raw);
+      return {
+        analytics: Boolean(parsed && parsed.analytics),
+        marketing: Boolean(parsed && parsed.marketing)
+      };
     } catch {
       return null;
     }
   }
 
-  function applyConsent(choice) {
-    const granted = choice === "accepted";
+  function clearNonEssentialCookies() {
+    const namesToClear = ["_ga", "_ga_KL6Z62VFJ0", "_gid", "_gat", "_clck", "_clsk", "_fbp", "_fbc"];
     try {
-      localStorage.setItem(CONSENT_KEY, choice);
+      document.cookie.split(";").forEach((pair) => {
+        const name = pair.split("=")[0].trim();
+        if (name && (namesToClear.includes(name) || name.startsWith("_ga_"))) {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.edyoucate.in`;
+        }
+      });
+    } catch {}
+  }
+
+  function applyConsent(choice) {
+    const prefs =
+      typeof choice === "object" && choice !== null
+        ? { analytics: Boolean(choice.analytics), marketing: Boolean(choice.marketing), updatedAt: Date.now() }
+        : choice === "accepted"
+          ? { analytics: true, marketing: true, updatedAt: Date.now() }
+          : { analytics: false, marketing: false, updatedAt: Date.now() };
+
+    window.__edyoucateConsent = { analytics: prefs.analytics, marketing: prefs.marketing };
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(prefs));
     } catch {}
 
     if (typeof window.gtag === "function") {
       window.gtag("consent", "update", {
-        ad_storage: granted ? "granted" : "denied",
-        ad_user_data: granted ? "granted" : "denied",
-        ad_personalization: granted ? "granted" : "denied",
-        analytics_storage: granted ? "granted" : "denied"
+        ad_storage: prefs.marketing ? "granted" : "denied",
+        ad_user_data: prefs.marketing ? "granted" : "denied",
+        ad_personalization: prefs.marketing ? "granted" : "denied",
+        analytics_storage: prefs.analytics ? "granted" : "denied"
       });
     }
 
-    if (typeof window.clarity === "function") {
-      window.clarity("consent", granted);
+    if (!prefs.analytics && typeof window.clarity === "function") {
+      window.clarity("consent", false);
     }
 
-    if (typeof window.fbq === "function") {
-      window.fbq("consent", granted ? "grant" : "revoke");
-      if (granted && !window.__edyoucateFbPageViewSent) {
-        window.fbq("track", "PageView");
-        window.__edyoucateFbPageViewSent = true;
-      }
+    if (!prefs.marketing && typeof window.fbq === "function") {
+      window.fbq("consent", "revoke");
+    }
+
+    if (!prefs.analytics || !prefs.marketing) {
+      clearNonEssentialCookies();
+    }
+
+    if (typeof window.__loadEdyoucateTrackers === "function") {
+      window.__loadEdyoucateTrackers(prefs);
     }
   }
 
   function initConsentBanner() {
     const stored = getStoredConsent();
-    if (stored === "accepted" || stored === "rejected") {
-      applyConsent(stored);
-    }
 
     const banner = document.getElementById("cookieConsentBanner");
     const acceptBtn = document.getElementById("consentAcceptBtn");
+    const saveBtn = document.getElementById("consentSaveBtn");
     const essentialBtn = document.getElementById("consentEssentialBtn");
+    const analyticsToggle = document.getElementById("consentAnalyticsToggle");
+    const marketingToggle = document.getElementById("consentMarketingToggle");
+
+    function syncCheckboxes() {
+      const current = getStoredConsent() || { analytics: false, marketing: false };
+      if (analyticsToggle) analyticsToggle.checked = Boolean(current.analytics);
+      if (marketingToggle) marketingToggle.checked = Boolean(current.marketing);
+    }
 
     function showBanner() {
+      syncCheckboxes();
       if (banner) {
         banner.classList.remove("hidden");
       }
@@ -74,14 +113,24 @@
 
     if (acceptBtn) {
       acceptBtn.addEventListener("click", () => {
-        applyConsent("accepted");
+        applyConsent({ analytics: true, marketing: true });
+        hideBanner();
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        applyConsent({
+          analytics: Boolean(analyticsToggle?.checked),
+          marketing: Boolean(marketingToggle?.checked)
+        });
         hideBanner();
       });
     }
 
     if (essentialBtn) {
       essentialBtn.addEventListener("click", () => {
-        applyConsent("rejected");
+        applyConsent({ analytics: false, marketing: false });
         hideBanner();
       });
     }
@@ -584,7 +633,10 @@
       try {
         const res = await fetch("/api/lead", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
           body: JSON.stringify({
             name,
             mobile,
@@ -627,19 +679,26 @@
         }
         form.reset();
 
-        // Fire conversion events ONLY after confirmed acceptance, with ZERO PII
-        trackEvent("generate_lead", {
-          service_name: service,
-          branch,
-          intended_class: intendedClass,
-          previous_board: previousBoard
-        });
-
-        if (getStoredConsent() === "accepted" && typeof window.fbq === "function") {
-          window.fbq("track", "Lead", {
-            content_name: service,
-            content_category: branch
+        // Fire conversion events strictly once per confirmed acceptance, with ZERO PII
+        if (!form.dataset.conversionRecorded) {
+          form.dataset.conversionRecorded = "1";
+          trackEvent("generate_lead", {
+            service_name: service,
+            branch,
+            intended_class: intendedClass,
+            previous_board: previousBoard
           });
+
+          const currentConsent = getStoredConsent() || { marketing: false };
+          if (currentConsent.marketing && typeof window.fbq === "function") {
+            window.fbq("track", "Lead", {
+              content_name: service,
+              content_category: branch
+            });
+          }
+          setTimeout(() => {
+            delete form.dataset.conversionRecorded;
+          }, 5000);
         }
       } catch (err) {
         trackEvent("form_error", {
@@ -658,7 +717,23 @@
     });
   }
 
-  // --- 9. Deferred Decorative Effects (Vanta & VanillaTilt) ---
+  // --- 9. Deferred Decorative Effects (Vanta with WebGL guard & VanillaTilt) ---
+  function supportsWebGL() {
+    try {
+      const canvas = document.createElement("canvas");
+      const gl =
+        canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true }) ||
+        canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true }) ||
+        canvas.getContext("experimental-webgl", { failIfMajorPerformanceCaveat: true });
+      if (!gl) return false;
+      const loseCtx = gl.getExtension("WEBGL_lose_context");
+      if (loseCtx) loseCtx.loseContext();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
@@ -679,25 +754,31 @@
 
     schedule(async () => {
       try {
-        if (document.querySelector("#home[data-vanta='true']")) {
+        const heroEl = document.querySelector("#home[data-vanta='true']");
+        if (heroEl && supportsWebGL()) {
           await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
-          await loadScript("https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js");
+          await loadScript("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js");
           if (typeof window.VANTA !== "undefined") {
-            window.VANTA.NET({
-              el: "#home",
-              mouseControls: true,
-              touchControls: true,
-              gyroControls: false,
-              minHeight: 200.0,
-              minWidth: 200.0,
-              scale: 1.0,
-              scaleMobile: 1.0,
-              color: 0xd32f2f,
-              backgroundColor: 0x0f172a,
-              points: 10.0,
-              maxDistance: 22.0,
-              spacing: 19.0
-            });
+            try {
+              window.VANTA.NET({
+                el: "#home",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.0,
+                minWidth: 200.0,
+                scale: 1.0,
+                scaleMobile: 1.0,
+                color: 0xd32f2f,
+                backgroundColor: 0x0f172a,
+                points: 10.0,
+                maxDistance: 22.0,
+                spacing: 19.0
+              });
+            } catch {
+              const strayCanvas = heroEl.querySelector("canvas.vanta-canvas");
+              if (strayCanvas) strayCanvas.remove();
+            }
           }
         }
 

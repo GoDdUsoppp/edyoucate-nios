@@ -83,6 +83,14 @@
   transform: translateZ(20px);
 }
 
+/* Hero Static Fallback & Texture (consistent look when WebGL is unavailable or reduced-motion active) */
+#home {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(211, 47, 47, 0.16), transparent 52%),
+    radial-gradient(circle at 82% 72%, rgba(245, 158, 11, 0.08), transparent 48%);
+}
+
 /* Marquee */
 .marquee-track {
   display: flex;

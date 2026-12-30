@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-  <!-- Google Consent Mode v2 + GA4 -->
+  <!-- Google Consent Mode v2 (Default Denied; synced with stored preferences before GA4 config) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -14,46 +14,59 @@
       security_storage: "granted",
       wait_for_update: 500
     });
-    gtag("js", new Date());
-    gtag("config", "G-KL6Z62VFJ0", {
-      linker: {
-        domains: ["edyoucate.in", "www.edyoucate.in", "blog.edyoucate.in", "online.edyoucate.in"]
+    (function () {
+      var prefs = { analytics: false, marketing: false };
+      try {
+        var raw = localStorage.getItem("edyoucate_consent_v1");
+        if (raw === "accepted") { prefs = { analytics: true, marketing: true }; }
+        else if (raw && raw.charAt(0) === "{") {
+          var parsed = JSON.parse(raw);
+          prefs = { analytics: Boolean(parsed.analytics), marketing: Boolean(parsed.marketing) };
+        }
+      } catch (e) {}
+      window.__edyoucateConsent = prefs;
+      if (prefs.analytics || prefs.marketing) {
+        gtag("consent", "update", {
+          ad_storage: prefs.marketing ? "granted" : "denied",
+          ad_user_data: prefs.marketing ? "granted" : "denied",
+          ad_personalization: prefs.marketing ? "granted" : "denied",
+          analytics_storage: prefs.analytics ? "granted" : "denied"
+        });
       }
-    });
+      window.__loadEdyoucateTrackers = function (p) {
+        var consent = p || window.__edyoucateConsent || { analytics: false, marketing: false };
+        if (consent.analytics && !window.__edyoucateClarityLoaded) {
+          window.__edyoucateClarityLoaded = true;
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, "clarity", "script", "zm8vbo36ol");
+          window.clarity("consent", true);
+        }
+        if (consent.marketing && !window.__edyoucateMetaLoaded) {
+          window.__edyoucateMetaLoaded = true;
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+            t = b.createElement(e); t.async = !0; t.src = v;
+            s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+          })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+          fbq("consent", "grant");
+          fbq("init", "402878592104160");
+          if (!window.__edyoucateFbPageViewSent) { fbq("track", "PageView"); window.__edyoucateFbPageViewSent = true; }
+        }
+      };
+      gtag("js", new Date());
+      gtag("config", "G-KL6Z62VFJ0", {
+        cookie_domain: "auto",
+        linker: { domains: ["edyoucate.in", "www.edyoucate.in", "blog.edyoucate.in", "online.edyoucate.in"] }
+      });
+      if (prefs.analytics || prefs.marketing) { window.__loadEdyoucateTrackers(prefs); }
+    })();
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL6Z62VFJ0"></script>
-
-  <!-- Microsoft Clarity (Consent-gated) -->
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "zm8vbo36ol");
-    window.clarity("consent", false);
-  </script>
-
-  <!-- Meta Pixel Code (Consent-gated) -->
-  <script>
-    !(function (f, b, e, v, n, t, s) {
-      if (f.fbq) return;
-      n = f.fbq = function () {
-        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-      };
-      if (!f._fbq) f._fbq = n;
-      n.push = n;
-      n.loaded = !0;
-      n.version = "2.0";
-      n.queue = [];
-      t = b.createElement(e);
-      t.async = !0;
-      t.src = v;
-      s = b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t, s);
-    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    fbq("consent", "revoke");
-    fbq("init", "402878592104160");
-  </script>
 
   <meta charset="UTF-8" />
   <meta name="p:domain_verify" content="6c6782e7fbdb5f08c0ad94fdfcca0f1f" />
@@ -252,8 +265,9 @@
               <p class="text-slate-600 text-sm">Get guidance on eligibility, subjects and documentation from our Surat or Kamrej team.</p>
             </div>
 
-            <form id="leadForm" class="p-6 md:p-8" novalidate>
-              <input type="hidden" id="serviceInput" value="NIOS Class 12 Admission" />
+            <form id="leadForm" action="/api/lead" method="post" class="p-6 md:p-8" novalidate>
+              <input type="hidden" id="serviceInput" name="service" value="NIOS Class 12 Admission" />
+              <input type="hidden" name="pagePath" value="/nios-class-12-admission/" />
               <div class="hidden" aria-hidden="true">
                 <label for="websiteUrl">Website</label>
                 <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
@@ -420,7 +434,16 @@
         </div>
       </div>
 
-      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="mt-10 pt-6 border-t border-white/10">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Our Websites</h4>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
+          <a href="https://www.edyoucate.in/" class="hover:text-white">NIOS Open Schooling</a>
+          <a href="https://online.edyoucate.in/" class="hover:text-white">Online &amp; Distance Education</a>
+          <a href="https://blog.edyoucate.in/" class="hover:text-white">Education &amp; Career Guidance Blog</a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <p>&copy; 2026 edYOUcate. All rights reserved.</p>
         <p>Official NIOS Website: <a href="https://www.nios.ac.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">nios.ac.in</a></p>
       </div>
@@ -429,13 +452,24 @@
 
   <div id="cookieConsentBanner" role="dialog" aria-label="Cookie and Analytics Consent"
     class="hidden fixed bottom-4 left-4 right-4 md:right-auto md:max-w-md z-50 bg-slate-900 text-white rounded-2xl p-5 shadow-2xl border border-white/15">
-    <h4 class="font-bold text-sm mb-1.5">Privacy &amp; Analytics Preferences</h4>
-    <p class="text-xs text-slate-300 leading-relaxed mb-4">
-      We use optional analytics (Google Analytics, Microsoft Clarity and Meta Pixel) to improve our website experience. You may accept optional analytics or use essential functionality only.
+    <h4 class="font-bold text-sm mb-1.5">Privacy &amp; Tracking Preferences</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+      Essential functionality is always active. Choose whether to enable optional Analytics or Marketing trackers. You can update or withdraw consent anytime via Cookie Preferences.
     </p>
-    <div class="flex items-center gap-2.5">
-      <button id="consentAcceptBtn" type="button" class="px-4 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Accept Analytics</button>
-      <button id="consentEssentialBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">Essential Only</button>
+    <div class="space-y-2 mb-4 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <span><strong>Analytics</strong> (Google Analytics &amp; Clarity)</span>
+        <input id="consentAnalyticsToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red" />
+      </label>
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <span><strong>Marketing</strong> (Meta Pixel &amp; Ad Attribution)</span>
+        <input id="consentMarketingToggle" type="checkbox" class="w-4 h-4 rounded accent-brand-red" />
+      </label>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="consentAcceptBtn" type="button" class="px-3.5 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Accept All</button>
+      <button id="consentSaveBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold cursor-pointer">Save Preferences</button>
+      <button id="consentEssentialBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">Essential Only</button>
     </div>
   </div>
 
