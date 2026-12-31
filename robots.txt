@@ -1,3 +1,17 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+# Model training bots (e.g., GPTBot, Google-Extended, CCBot) remain governed
+# by the default policy below until explicit owner approval is confirmed.
 User-agent: *
 Allow: /
 Disallow: /api/

@@ -1,0 +1,36 @@
+# edYOUcate — NIOS Open Schooling Counselling (Surat & Kamrej)
+
+> edYOUcate is an independent educational consultancy in Surat and Kamrej, Gujarat, India, offering personalised admission, subject selection and examination planning guidance for the National Institute of Open Schooling (NIOS Class 10 & Class 12).
+
+**Important Disclosure**: edYOUcate is an independent education consultancy. It is not the official NIOS examination board or an official NIOS Accredited Institution (Study Centre). Official registrations, public/on-demand exam rules, hall tickets, fee structures and certificates are governed solely by NIOS (`https://www.nios.ac.in/` and `https://sdmis.nios.ac.in/`).
+
+- **Academic Verification**: edYOUcate Academic Counselling Desk (reviewed against `nios.ac.in` & `sdmis.nios.ac.in`)
+- **Last Verified**: 2026-12-31
+- **Editorial Standards & Corrections**: https://www.edyoucate.in/privacy-policy/#editorial
+- **Privacy Policy**: https://www.edyoucate.in/privacy-policy/
+
+## Core NIOS Service & Branch Pages (www.edyoucate.in)
+
+- [Homepage Overview](https://www.edyoucate.in/): Eligibility, Class 10 & 12 pathways, stream subject options, document checklist, fee transparency, ODE/TOC/TMA summary and FAQs.
+- [NIOS Class 10 (Secondary) Admission Guidance](https://www.edyoucate.in/nios-class-10-admission/): Minimum age (14+ years), Class 8 pass or Self-Certificate rules, 5-subject selection and document checklist.
+- [NIOS Class 12 (Senior Secondary) Admission Guidance](https://www.edyoucate.in/nios-class-12-admission/): Class 10 pass eligibility, mandatory 2-year certification gap rule, Science/Commerce/Arts streams and separate Theory & Practical passing norms.
+- [NIOS On-Demand Exam (ODE) & Transfer of Credit (TOC)](https://www.edyoucate.in/nios-on-demand-exam/): Stream 3/4 vs Stream 1 comparison, designated regional centre testing and up-to-2 subject TOC rules.
+- [NIOS TMA, Practical Exams & Student Support](https://www.edyoucate.in/nios-student-support/): 20% TMA rules for Stream 1, Senior Secondary practical norms, SDMIS tracking and document correction support.
+- [Surat Head Office Contact](https://www.edyoucate.in/contact/surat/): C-1 Purnima Society, Near Kotak House, Ghod Dod Road, Surat 395007 (+91 88662 30077).
+- [Kamrej Branch Contact](https://www.edyoucate.in/contact/kamrej/): 441, 4th Floor, Kashi Plaza, Kamrej Char Rasta, Kamrej 394180 (+91 88662 30088).
+
+## Connected edYOUcate Properties
+
+- **Online & Distance Degree Counselling**: https://online.edyoucate.in/
+  - [Undergraduate (UG) Programmes](https://online.edyoucate.in/ug-programmes/) (BBA, BCA, B.Com, BA)
+  - [Postgraduate (PG) Programmes](https://online.edyoucate.in/pg-programmes/) (MBA, MCA, M.Com, MA)
+- **Education & Career Guidance Blog**: https://blog.edyoucate.in/
+  - [120-Question FAQ Knowledge Base](https://blog.edyoucate.in/faqs.html)
+  - [NIOS Guides Hub](https://blog.edyoucate.in/nios.html)
+  - [Distance Learning Hub](https://blog.edyoucate.in/distance-learning.html)
+  - [Career Guidance Hub](https://blog.edyoucate.in/career-guidance.html)
+
+## Official Authority Sources Cited
+
+- [National Institute of Open Schooling (NIOS)](https://www.nios.ac.in/)
+- [NIOS Student Information & Admission Portal (SDMIS)](https://sdmis.nios.ac.in/)
